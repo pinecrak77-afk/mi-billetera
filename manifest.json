@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "Mi billetera",
+  "short_name": "Mi billetera",
+  "lang": "es-CO",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ff6b1a",
+  "theme_color": "#ff6b1a",
+  "icons": [
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

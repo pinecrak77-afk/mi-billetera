@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es-CO"><head><meta charset="utf-8">
+<title>Mi billetera</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ff6b1a">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon.png">
+<script>
+// Desde el ícono instalado: abre la billetera de una vez.
+const URL_APP='https://claude.ai/artifact/WYB2MbMNBheJLJVJ4DPQdy';
+const instalada=new URLSearchParams(location.search).has('app')||matchMedia('(display-mode: standalone)').matches;
+if(instalada)location.replace(URL_APP);
+let pedir=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pedir=e;listo()});
+function listo(){const b=document.getElementById('b');if(b&&pedir)b.hidden=false}
+</script>
+<style>
+body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:16px;padding:24px;box-sizing:border-box;background:#ff6b1a;color:#1c0d05;font:600 17px/1.5 system-ui,sans-serif;text-align:center}
+img{width:144px;height:144px;border-radius:34px;box-shadow:0 8px 0 #d9540c}h1{margin:0;font-size:34px;line-height:1.1}p{margin:0;max-width:30ch}
+button{border:0;border-radius:28px;min-height:56px;padding:0 32px;background:#1c0d05;color:#fff;font:700 18px system-ui,sans-serif}button[hidden]{display:none}a{color:inherit}
+</style></head><body>
+<img src="icon.png" alt=""><h1>Mi billetera</h1>
+<button id="b" hidden>Instalar</button>
+<p id="m">Si no ves el botón Instalar, toca los tres puntos ⋮ de Chrome y luego "Agregar a la pantalla principal".</p>
+<a href="https://claude.ai/artifact/WYB2MbMNBheJLJVJ4DPQdy">Abrir sin instalar</a>
+<script>
+document.getElementById('b').onclick=async()=>{if(!pedir)return;pedir.prompt();await pedir.userChoice;pedir=null;document.getElementById('b').hidden=true};
+addEventListener('appinstalled',()=>{document.getElementById('m').textContent='Listo. Busca el ícono en tu pantalla de inicio.'});
+listo();
+</script></body></html>
